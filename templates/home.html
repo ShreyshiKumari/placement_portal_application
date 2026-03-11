@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Placement Portal{% endblock %}
+
+{%block css%}
+<link rel="stylesheet" href="{{url_for('static',filename='css/home.css')}}">
+{%endblock%}
+
+{% block content %}
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">📋 Placement Portal</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<div class="hero-section">
+    <h1>Welcome to the Placement Portal</h1>
+    <p>Your gateway to amazing career opportunities with top companies</p>
+    <div class="btn-group-custom">
+        <a href="{{ url_for('register') }}" class="btn btn-custom btn-primary-custom">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-custom btn-secondary-custom">Login</a>
+    </div>
+</div>
+
+<!-- Statistics Section -->
+<div class="stats-section">
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-number">150+</div>
+                <div class="stat-label">Partner Companies</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-number">5000+</div>
+                <div class="stat-label">Active Job Postings</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-number">2500+</div>
+                <div class="stat-label">Students Placed</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Success Rate</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="features-section">
+    <h2 class="section-title">Why Choose Our Portal?</h2>
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h5>Easy Job Search</h5>
+                <p>Browse and apply to thousands of job opportunities tailored to your skills and preferences.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h5>Network with Companies</h5>
+                <p>Connect directly with recruiters and companies looking for talented professionals.</p>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h5>Track Applications</h5>
+                <p>Monitor your application status in real-time and get instant notifications.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Featured Companies -->
+<div class="companies-section">
+    <h2 class="section-title">Featured Companies Hiring Now</h2>
+    <div class="row">
+        <div class="col-md-3 col-sm-6">
+            <div class="company-box">
+                <h6>🏢 Tech Corp</h6>
+                <p class="text-muted">Software Development</p>
+                <span class="badge bg-success">5 Jobs Open</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="company-box">
+                <h6>🚀 InnovateTech</h6>
+                <p class="text-muted">AI & Machine Learning</p>
+                <span class="badge bg-success">3 Jobs Open</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="company-box">
+                <h6>💼 FinanceHub</h6>
+                <p class="text-muted">Financial Services</p>
+                <span class="badge bg-success">7 Jobs Open</span>
+            </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="company-box">
+                <h6>🎨 Creative Studios</h6>
+                <p class="text-muted">Design & Marketing</p>
+                <span class="badge bg-success">4 Jobs Open</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Call to Action Section -->
+<div class="cta-section">
+    <h2>Ready to Start Your Dream Career?</h2>
+    <p class="mb-4">Join thousands of successful graduates who found their ideal job through our portal</p>
+    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg" style="color: #667eea; font-weight: bold;">Register Now</a>
+</div>
+
+{% endblock %}

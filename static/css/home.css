@@ -1,0 +1,172 @@
+nav {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    nav a, nav span {
+        color: white !important;
+        font-weight: 500;
+    }
+    
+    nav a:hover {
+        color: #f0f0f0 !important;
+    }
+    
+    .hero-section {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 80px 20px;
+        text-align: center;
+        border-radius: 10px;
+        margin-bottom: 50px;
+    }
+    
+    .hero-section h1 {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .hero-section p {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        opacity: 0.95;
+    }
+    
+    .btn-group-custom {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .btn-custom {
+        padding: 12px 30px;
+        font-size: 1rem;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary-custom {
+        background-color: #ff6b6b;
+        color: white;
+        border: none;
+    }
+    
+    .btn-primary-custom:hover {
+        background-color: #ee5a52;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        color: white;
+    }
+    
+    .btn-secondary-custom {
+        background-color: transparent;
+        border: 2px solid white;
+        color: white;
+    }
+    
+    .btn-secondary-custom:hover {
+        background-color: white;
+        color: #667eea;
+        transform: translateY(-2px);
+    }
+    
+    .stats-section {
+        background-color: #f8f9fa;
+        padding: 40px;
+        border-radius: 10px;
+        margin-bottom: 50px;
+    }
+    
+    .stat-card {
+        text-align: center;
+        padding: 20px;
+    }
+    
+    .stat-number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #667eea;
+        margin-bottom: 10px;
+    }
+    
+    .stat-label {
+        font-size: 1.1rem;
+        color: #666;
+    }
+    
+    .features-section {
+        margin-bottom: 50px;
+    }
+    
+    .feature-card {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+        height: 100%;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .feature-card:hover {
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+    
+    .feature-card h5 {
+        color: #667eea;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    
+    .companies-section {
+        background-color: #f8f9fa;
+        padding: 40px;
+        border-radius: 10px;
+        margin-bottom: 50px;
+    }
+    
+    .company-box {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    
+    .company-box h6 {
+        color: #667eea;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .cta-section {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        color: white;
+        padding: 60px 20px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    .cta-section h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .section-title {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 30px;
+        text-align: center;
+    }
