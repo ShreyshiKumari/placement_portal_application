@@ -1,5 +1,5 @@
 from flask import Flask,render_template,request,redirect,url_for,session,flash
-# from models import db,Admin,Patient,Doctor,Department,Appointment,Treatment,Schedule_doctors
+from models import db,Admin
 from werkzeug.security import generate_password_hash,check_password_hash
 
 app=Flask(__name__)
@@ -8,18 +8,18 @@ app.config['SECRET_KEY']='12346'
 app.config['SQLALCHEMY_DATABASE_URI']='sqlite:///hms.db'
 
 
-# db.init_app(app)
+db.init_app(app)
 
-# #create predefined admin credentials
-# def create_admin():
-#     with app.app_context():
-#         db.create_all()
-#         admin = Admin.query.filter_by(username='admin').first()
-#         if not admin:
-#             hashed_pwd=generate_password_hash('123456',method='pbkdf2:sha256')
-#             admin = Admin(username='admin', email='shivam@gmail.com', contact='12345678900', password=hashed_pwd) # type: ignore
-#             db.session.add(admin)
-#             db.session.commit()
+#create predefined admin credentials
+def create_admin():
+    with app.app_context():
+        db.create_all()
+        admin = Admin.query.filter_by(username='admin').first()
+        if not admin:
+            hashed_pwd=generate_password_hash('123456',method='pbkdf2:sha256')
+            admin = Admin(username='admin', email='shivam@gmail.com', contact='12345678900', password=hashed_pwd) # type: ignore
+            db.session.add(admin)
+            db.session.commit()
 
 
 
@@ -38,29 +38,29 @@ def register():
         password=request.form['password']
         print(username)
 
-#         #hassh the password
-#         hashed_pwd=generate_password_hash(password,method='pbkdf2:sha256')
+        #hassh the password
+        hashed_pwd=generate_password_hash(password,method='pbkdf2:sha256')
 
 #         #chek if useername already exists
-#         #existing_user=Patient.query.filter(Patient.username==username or Patient.email==email).first()
-#         existing_user = Patient.query.filter((Patient.username == username) | (Patient.email == email)).first()
-#         if existing_user:
+        existing_user=Patient.query.filter(Patient.username==username or Patient.email==email).first()
+        existing_user = Patient.query.filter((Patient.username == username) | (Patient.email == email)).first()
+        if existing_user:
             
-#             flash("Username or email already registered","danger")
-#             return(redirect(url_for('register')))
+            flash("Username or email already registered","danger")
+            return(redirect(url_for('register')))
 
 
 #         #creating the new registered customer
 #         new_patient=Patient(username=username,email=email,contact=contact,password=hashed_pwd) # type: ignore
 
 #         #adding to the databasse
-#         db.session.add(new_patient)
-#         db.session.commit()
+        db.session.add(new_patient)
+        db.session.commit()
 
         flash("Registration successful,Please log in","success")
         return redirect(url_for('login'))
 
-#     #return redirect(url_for('register.html'))
+    return redirect(url_for('register.html'))
     return render_template("register.html")
     
 
@@ -74,8 +74,8 @@ def login():
         user=None
 
         #Get user based on the role
-        # if role=='admin':
-        #     user=Admin.query.filter_by(username=username).first()
+        if role=='admin':
+            user=Admin.query.filter_by(username=username).first()
 
         # elif role=='company':
         #     user=Company.query.filter_by(username=username).first()
