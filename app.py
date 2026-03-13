@@ -35,24 +35,40 @@ def register():
         username=request.form['username']
         email=request.form['email']
         password=request.form['password']
-        # print(username)
+        role=request.form['role']
 
-        #hassh the password
+
+        #hash the password
         hashed_pwd=generate_password_hash(password,method='pbkdf2:sha256')
 
-#         #chek if useername already exists
-        existing_user=Student.query.filter((Student.name==username) | (Student.email==email)).first()
-        if existing_user:
-            flash("Username or email already registered","danger")
-            return(redirect(url_for('register')))
+        #chek if useername already exists
+        if role=='student':
+            existing_user=Student.query.filter((Student.name==username) | (Student.email==email)).first()
 
+            if existing_user:
+                flash("Username or email already registered","danger")
+                return(redirect(url_for('register')))
+            
+            #creating the new student
+            new_stdnt=Student(name=username,email=email,password=hashed_pwd) # type: ignore
 
-#         #creating the new registered student
-        new_student=Student(name=username,email=email,password=hashed_pwd) # type: ignore
+            db.session.add(new_stdnt)
+            db.session.commit()
+            
 
-#        #adding to the databasse
-        db.session.add(new_student)
-        db.session.commit()
+        
+        if role=='company':
+            existing_user=Company.query.filter((Company.name==username) | (Company.email==email)).first()
+
+            if existing_user:
+                flash("Username or email already registered","danger")
+                return(redirect(url_for('register')))
+
+            #creating the new company
+            new_comp=Company(name=username,email=email,password=hashed_pwd) # type: ignore
+
+            db.session.add(new_comp)
+            db.session.commit()
 
         flash("Registration successful,Please log in","success")
         return redirect(url_for('login'))
@@ -84,13 +100,17 @@ def login():
         if user:
             if check_password_hash(user.password,password):
                 if role == 'company' and user.status == 'blocked':
-                    flash("Your account has been blocked by admin. Please contact support.", "danger")
+                    flash("Your account has been blocked", "danger")
                     return redirect(url_for('login'))
                
                 session['user_id']=user.id
                 session['role']=role
                 flash(f"Logged in as {role}","success")
-                # return redirect(url_for(f"{role}_dashboard"))  # redirect to respective dashboard
+                
+                # Redirect to respective dashboard
+                if role == 'admin':
+                    return redirect(url_for('admin_dashboard'))
+
 
             else:
                 flash("Incorrect password","danger")
@@ -100,7 +120,29 @@ def login():
             flash(f'No {role} found with that username',"danger")
 
     
-    return render_template('login.html')       
+    return render_template('login.html')
+
+
+# admin dashboard route
+@app.route('/admin_dashboard')
+def admin_dashboard():
+    # if 'role' not in session or session.get('role') != 'admin':
+    #     flash("You are not authorized to access this page", "danger")
+    #     return redirect(url_for('login'))
+    
+    # Fetch data
+    students = Student.query.all()
+    companies = Company.query.all()
+    placement_drives = PlacementDrive.query.all()
+    applications = Application.query.all()
+    
+    return render_template('admin_dashboard.html', 
+                         students=students,
+                         companies=companies,
+                         placement_drives=placement_drives,
+                         applications=applications)
+
+       
 if __name__=="__main__":
     create_admin()
     app.run(debug=True)
