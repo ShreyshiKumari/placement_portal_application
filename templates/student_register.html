@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Student Registration Page{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/student_registration.css')}}">
+{%endblock%}
+
+{% block content %}
+    <div class="main-div">
+        <!-- Header-->
+        <div class="header">
+            <h1>👨‍🎓 Student Registration</h1>
+            <p>Create your account and make your dreams come true</p>
+        </div>
+
+        <!-- Registration Form -->
+         <div>
+        <form action="/register/student" method="POST" class="register-form">
+
+            <!-- Basic Info-->
+            <div class="section-title">📝 Basic Information</div>
+
+            <div class="form-group">
+                <label for="username" class="form-label">Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Create a strong password" required>
+            </div>
+
+            <!-- Educational Info -->
+             <hr>
+                <div class="section-title">📚 Educational Information (Optional can be upadate later)</div>
+
+            <div class="form-group">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="Enter your phone number">
+            </div>
+
+            <div class="form-group">
+                <label for="college" class="form-label">College / University</label>
+                <input type="text" id="college" name="college" class="form-control" placeholder="Enter your college name">
+            </div>
+
+            <div class="form-group">
+                <label for="cgpa" class="form-label">CGPA</label>
+                <input type="number" id="cgpa" name="cgpa" class="form-control" placeholder="Enter in range 0-10 e.g., 8.5">
+            </div>
+
+            
+            <!-- Button -->
+            <button type="submit" class="btn-primary btn-register">Create Student Account</button>
+        </form>
+        </div>
+
+        <!-- Links -->
+        <div class="links">
+            <p>Already have an account? <a href="{{ url_for('login') }}">Log in here</a></p>
+            <p>Want to register as a company? <a href="{{ url_for('company_register') }}">Register as Company</a></p>
+            <p style="margin-top: 1rem;"><a href="{{ url_for('gateway') }}">← Back to Gateway</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
