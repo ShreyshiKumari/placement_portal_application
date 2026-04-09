@@ -7,54 +7,44 @@
 {% endblock %}
 
 {% block content %}
-<div class="login-container">
-    <div class="login-card">
+<div class="main-container">
+    <div class="main-login-div">
+
         <!-- Header Section -->
-        <div class="login-header">
+        <div class="header-section-div">
             <h1>Welcome Back</h1>
             <p>Sign in to your account</p>
         </div>
 
-        <!-- Login Form -->
-        <form action="/login" method="POST" class="login-form">
-            <!-- Role Selection -->
-            <div class="form-group">
-                <label for="role" class="form-label">Login As</label>
-                <select id="role" name="role" class="form-control role-select">
-                    <option value="student">👨‍🎓 Student</option>
-                    <option value="company">🏢 Company</option>
-                    <option value="admin">🔐 Admin</option>
-                </select>
-            </div>
+        <!-- Data section-->
+        <div>
+            <form action="/login" method="POST" class="login-form">
 
-            <!-- Username Field -->
-            <div class="form-group">
-                <label for="username" class="form-label">Username</label>
-                <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
-            </div>
+                <div class="form-group">
+                    <label for="role" class="form-label">Login As</label>
+                    <select id="role" name="role" class="form-control role-select">
+                        <option value="student">👨‍🎓 Student</option>
+                        <option value="company">🏢 Company</option>
+                        <option value="admin">🔐 Admin</option>
+                    </select>
+                </div>
 
-            <!-- Password Field -->
-            <div class="form-group">
-                <label for="password" class="form-label">Password</label>
-                <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
-            </div>
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <input type="text" id="username" name="username" class="form-control" placeholder="Enter your username" required>
+                </div>
 
-            <!-- Remember Me & Forgot Password -->
-            <div class="form-options">
-                <label class="remember-me">
-                    <input type="checkbox" name="remember" id="remember">
-                    <span>Remember me</span>
-                </label>
-                <a href="#" class="forgot-password">Forgot password?</a>
-            </div>
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Enter your password" required>
+                </div>
 
-            <!-- Submit Button -->
-            <button type="submit" class="btn-login">Login</button>
-        </form>
-
-        <!-- Register Link -->
-        <div class="register-link">
-            <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+                <button type="submit" class="btn">Login</button>
+            </form>
+        </div>
+        <!-- Registeration section-->
+        <div class="registeration-section-div">
+            <p>Don't have an account? <a href="{{ url_for('gateway') }}">Register here</a></p>
         </div>
     </div>
 </div>
