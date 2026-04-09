@@ -94,13 +94,7 @@ body {
     padding: 0.65rem 1.5rem;
     border: none;
     border-radius: 6px;
-    /* cursor: pointer; */
-    /* transition: all 0.3s ease; */
-    /* text-decoration: none; */
-    /* display: inline-block; */
-    /* text-align: center; */
-    flex: 1;
-    min-width: 140px;
+    min-width: 150px;
 }
 
 .btn-primary:hover {
