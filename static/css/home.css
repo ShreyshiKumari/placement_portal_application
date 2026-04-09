@@ -1,172 +1,174 @@
 nav {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius:10px;
     }
     
     nav a, nav span {
-        color: white !important;
         font-weight: 500;
+        color: #f0f0f0 !important;
     }
     
     nav a:hover {
         color: #f0f0f0 !important;
+        text-decoration:underline;
     }
     
-    .hero-section {
+    .main-hero-section {
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
-        padding: 80px 20px;
+        padding: 50px 40px;
         text-align: center;
         border-radius: 10px;
         margin-bottom: 50px;
+        color: #f0f0f0 !important;
     }
     
-    .hero-section h1 {
-        font-size: 3rem;
+    .main-hero-section h1 {
+        font-size: 2rem;
         font-weight: bold;
         margin-bottom: 20px;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
     }
     
-    .hero-section p {
+    .main-hero-section p {
         font-size: 1.3rem;
         margin-bottom: 30px;
-        opacity: 0.95;
+        opacity: 0.90;
     }
     
-    .btn-group-custom {
+    .btn-grp{
         display: flex;
-        gap: 15px;
+        gap: 25px;
         justify-content: center;
-        flex-wrap: wrap;
     }
     
-    .btn-custom {
-        padding: 12px 30px;
-        font-size: 1rem;
-        border-radius: 5px;
+    .modify {
+        padding: 14px 30px;
+        border-radius: 6px;
         transition: all 0.3s ease;
     }
     
-    .btn-primary-custom {
+    .btn1 {
         background-color: #ff6b6b;
-        color: white;
-        border: none;
     }
     
-    .btn-primary-custom:hover {
+    .btn1:hover {
         background-color: #ee5a52;
         transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-        color: white;
+        transform: scale(1.03);
     }
     
-    .btn-secondary-custom {
+    .btn2 {
         background-color: transparent;
         border: 2px solid white;
-        color: white;
     }
     
-    .btn-secondary-custom:hover {
+    .btn2:hover {
         background-color: white;
         color: #667eea;
         transform: translateY(-2px);
     }
     
-    .stats-section {
-        background-color: #f8f9fa;
+    /* stats */
+    .stats {
+        background-color: #f0f6fc;
         padding: 40px;
         border-radius: 10px;
         margin-bottom: 50px;
     }
     
-    .stat-card {
+    .card1 {
         text-align: center;
         padding: 20px;
     }
     
-    .stat-number {
+    .number {
         font-size: 2.5rem;
         font-weight: bold;
         color: #667eea;
         margin-bottom: 10px;
     }
     
-    .stat-label {
-        font-size: 1.1rem;
-        color: #666;
+    .label {
+        font-size: 1.05rem;
     }
     
-    .features-section {
+    .features {
         margin-bottom: 50px;
     }
-    
-    .feature-card {
-        background: white;
-        border: 1px solid #e0e0e0;
-        border-radius: 10px;
-        padding: 30px;
-        text-align: center;
-        transition: all 0.3s ease;
-        height: 100%;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    }
-    
-    .feature-card:hover {
-        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
-        transform: translateY(-5px);
-    }
-    
-    .feature-icon {
-        font-size: 3rem;
-        margin-bottom: 15px;
-    }
-    
-    .feature-card h5 {
-        color: #667eea;
-        font-weight: bold;
-        margin-bottom: 15px;
-    }
-    
-    .companies-section {
-        background-color: #f8f9fa;
-        padding: 40px;
-        border-radius: 10px;
-        margin-bottom: 50px;
-    }
-    
-    .company-box {
-        background: white;
-        padding: 20px;
-        border-radius: 8px;
-        text-align: center;
-        margin-bottom: 20px;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-    }
-    
-    .company-box h6 {
-        color: #667eea;
-        font-weight: bold;
-        margin-bottom: 10px;
-    }
-    
-    .cta-section {
-        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
-        color: white;
-        padding: 60px 20px;
-        border-radius: 10px;
-        text-align: center;
-    }
-    
-    .cta-section h2 {
-        font-size: 2rem;
-        margin-bottom: 20px;
-    }
-    
-    .section-title {
+
+    .title-heading {
         font-size: 2rem;
         font-weight: bold;
         color: #333;
         margin-bottom: 30px;
         text-align: center;
     }
+
+    .card2 {
+        background: white;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+        height: 100%;
+    }
+    
+    .card2:hover {
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+    }
+    
+    .icon2 {
+        font-size: 3rem;
+        margin-bottom: 15px;
+    }
+    
+    .card2 h5 {
+        color: #667eea;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+    
+    /* companies */
+    .companies{
+        background-color: #f8f9fa;
+        padding: 40px;
+        border-radius: 8px;
+        margin-bottom: 40px;
+    }
+    
+    .card3 {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        text-align: center;
+        margin-bottom: 20px;
+        transition: all 0.3s ease;
+
+    }
+    
+    .card3 h6 {
+        color: #667eea;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+    
+    .card3:hover{
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        transform: translateY(-5px);
+    }
+
+    .last-section {
+        background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+        color: white;
+        padding: 60px 20px;
+        border-radius: 8px;
+        text-align: center;
+    }
+    
+    .last-section h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    

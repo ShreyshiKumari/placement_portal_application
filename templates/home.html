@@ -8,13 +8,10 @@
 
 {% block content %}
 
-<!-- Navigation Bar -->
-<nav class="navbar navbar-expand-lg navbar-dark mb-4">
+<!-- Nav Bar -->
+<nav class="navbar navbar-expand-lg mb-4">
     <div class="container-fluid">
         <a class="navbar-brand" href="#">📋 Placement Portal</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
@@ -24,7 +21,7 @@
                     <a class="nav-link" href="{{ url_for('login') }}">Login</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url_for('register') }}">Register</a>
+                    <a class="nav-link" href="{{ url_for('gateway') }}">Register</a>
                 </li>
             </ul>
         </div>
@@ -32,66 +29,66 @@
 </nav>
 
 <!-- Hero Section -->
-<div class="hero-section">
+<div class="main-hero-section">
     <h1>Welcome to the Placement Portal</h1>
     <p>Your gateway to amazing career opportunities with top companies</p>
-    <div class="btn-group-custom">
-        <a href="{{ url_for('register') }}" class="btn btn-custom btn-primary-custom">Get Started</a>
-        <a href="{{ url_for('login') }}" class="btn btn-custom btn-secondary-custom">Login</a>
+    <div class="btn-grp">
+        <a href="{{ url_for('gateway') }}" class="btn btn-primary modify btn1">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary modify btn2">Login</a>
     </div>
 </div>
 
-<!-- Statistics Section -->
-<div class="stats-section">
+<!-- Statistics-->
+<div class="stats">
     <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card">
-                <div class="stat-number">150+</div>
-                <div class="stat-label">Partner Companies</div>
+        <div class="col-md-3 ">
+            <div class="card1">
+                <div class="number">150+</div>
+                <div class="label">Partner Companies</div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card">
-                <div class="stat-number">5000+</div>
-                <div class="stat-label">Active Job Postings</div>
+        <div class="col-md-3">
+            <div class="card1">
+                <div class="number">5000+</div>
+                <div class="label">Active Job Postings</div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card">
-                <div class="stat-number">2500+</div>
-                <div class="stat-label">Students Placed</div>
+        <div class="col-md-3">
+            <div class="card1">
+                <div class="number">2500+</div>
+                <div class="label">Students Placed</div>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="stat-card">
-                <div class="stat-number">95%</div>
-                <div class="stat-label">Success Rate</div>
+        <div class="col-md-3">
+            <div class="card1">
+                <div class="number">95%</div>
+                <div class="label">Success Rate</div>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Features Section -->
-<div class="features-section">
-    <h2 class="section-title">Why Choose Our Portal?</h2>
+<!-- Features -->
+<div class="features">
+    <h2 class="title-heading">Why Choose Our Portal?</h2>
     <div class="row">
         <div class="col-md-4 mb-4">
-            <div class="feature-card">
-                <div class="feature-icon">📱</div>
+            <div class="card2">
+                <div class="icon2">📱</div>
                 <h5>Easy Job Search</h5>
                 <p>Browse and apply to thousands of job opportunities tailored to your skills and preferences.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="feature-card">
-                <div class="feature-icon">👥</div>
+            <div class="card2">
+                <div class="icon2">👥</div>
                 <h5>Network with Companies</h5>
                 <p>Connect directly with recruiters and companies looking for talented professionals.</p>
             </div>
         </div>
         <div class="col-md-4 mb-4">
-            <div class="feature-card">
-                <div class="feature-icon">🎯</div>
+            <div class="card2">
+                <div class="icon2">🎯</div>
                 <h5>Track Applications</h5>
                 <p>Monitor your application status in real-time and get instant notifications.</p>
             </div>
@@ -99,46 +96,46 @@
     </div>
 </div>
 
-<!-- Featured Companies -->
-<div class="companies-section">
+<!-- Partner Companies -->
+<div class="companies">
     <h2 class="section-title">Featured Companies Hiring Now</h2>
     <div class="row">
-        <div class="col-md-3 col-sm-6">
-            <div class="company-box">
-                <h6>🏢 Tech Corp</h6>
-                <p class="text-muted">Software Development</p>
-                <span class="badge bg-success">5 Jobs Open</span>
+        <div class="col-md-3">
+            <div class="card3">
+                <h6>🏢 Bharat Tech</h6>
+                <p class="">Software Development</p>
+                <span class="badge bg-success">2 Jobs Open</span>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="company-box">
+        <div class="col-md-3">
+            <div class="card3">
                 <h6>🚀 InnovateTech</h6>
                 <p class="text-muted">AI & Machine Learning</p>
-                <span class="badge bg-success">3 Jobs Open</span>
+                <span class="badge bg-success">6 Jobs Open</span>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="company-box">
-                <h6>💼 FinanceHub</h6>
+        <div class="col-md-3">
+            <div class="card3">
+                <h6>💼 Finance Hub</h6>
                 <p class="text-muted">Financial Services</p>
                 <span class="badge bg-success">7 Jobs Open</span>
             </div>
         </div>
-        <div class="col-md-3 col-sm-6">
-            <div class="company-box">
+        <div class="col-md-3">
+            <div class="card3">
                 <h6>🎨 Creative Studios</h6>
                 <p class="text-muted">Design & Marketing</p>
-                <span class="badge bg-success">4 Jobs Open</span>
+                <span class="badge bg-success">9 Jobs Open</span>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Call to Action Section -->
-<div class="cta-section">
-    <h2>Ready to Start Your Dream Career?</h2>
-    <p class="mb-4">Join thousands of successful graduates who found their ideal job through our portal</p>
-    <a href="{{ url_for('register') }}" class="btn btn-light btn-lg" style="color: #667eea; font-weight: bold;">Register Now</a>
+
+<div class="last-section">
+    <h2>Join to Move Towards Your Dream Career?</h2>
+    <p class="mb-4">Join the community which is helping youths to achieve their goals</p>
+    <a href="{{ url_for('gateway') }}" class="btn btn-light btn-lg" style="color: #667eea; font-weight: bold;">Register Now</a>
 </div>
 
 {% endblock %}
