@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{%block title %}
+<title>Placement Portal - Gateway</title>
+{%endblock%}
+
+{%block css%}
+<link rel="stylesheet" href="{{url_for('static',filename='css/gateway.css')}}">
+{%endblock%}
+
+
+{% block content%}
+<div class="main-container">
+    <!-- Header -->
+    <div class="header">
+        <h1>Welcome to Placement Portal</h1>
+        <p>Choose your role to get started</p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="div-grid">
+        <!-- Student Card -->
+        <div class="role-card">
+            <div class="role-icon">🧑‍🎓</div>
+            <div class="role-badge">FOR STUDENTS</div>
+            <h3 class="role-title">Student</h3>
+            <p class="role-description">
+                Browse job opportunities, apply to placements, and advance your career with leading companies.
+            </p>
+            <div class="card-buttons">
+                <a href="{{ url_for('student_register') }}" class="btn btn-primary">Register</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-warning">Login</a>
+            </div>
+        </div>
+
+        <!-- Company Card -->
+        <div class="role-card">
+            <div class="role-icon">🏢</div>
+            <div class="role-badge">FOR RECRUITERS</div>
+            <h3 class="role-title">Company</h3>
+            <p class="role-description">
+                Post placement drives, discover talented candidates, and build your team with ease.
+            </p>
+            <div class="buttons">
+                <a href="{{ url_for('company_register') }}" class="btn btn-primary">Register</a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-warning">Login</a>
+            </div>
+        </div>
+
+        <!-- Admin Card -->
+        <div class="role-card">
+            <div class="role-icon">🔐</div>
+            <div class="role-badge">ADMINISTRATOR</div>
+            <h3 class="role-title">Admin</h3>
+            <p class="role-description">
+                Manage placements, oversee drives, and monitor the entire recruitment process.
+            </p>
+            <div class="card-buttons">
+                <a href="{{ url_for('login') }}" class="btn btn-success">Admin Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 Placement Portal. All rights reserved.</p>
+    </div>
+</div>
+{%endblock%}
