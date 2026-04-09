@@ -7,194 +7,142 @@ Admin dashboard
 <link rel="stylesheet" href="{{url_for('static',filename='css/admindashboard.css')}}">
 {%endblock %}
 
-
-
 {% block content %}
 <div class="container mt-5">
-    <h1 class="mb-4">Admin Dashboard</h1>
-    
-    <!-- Navigation Tabs -->
-    <ul class="nav nav-tabs mb-4" id="dashboardTabs" role="tablist">
-        <li class="nav-item" role="presentation">
-            <button class="nav-link active" id="students-tab" data-bs-toggle="tab" data-bs-target="#students" type="button" role="tab" aria-controls="students" aria-selected="true">
-                Students ({{ students|length }})
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="companies-tab" data-bs-toggle="tab" data-bs-target="#companies" type="button" role="tab" aria-controls="companies" aria-selected="false">
-                Companies ({{ companies|length }})
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="drives-tab" data-bs-toggle="tab" data-bs-target="#drives" type="button" role="tab" aria-controls="drives" aria-selected="false">
-                Placement Drives ({{ placement_drives|length }})
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link" id="applications-tab" data-bs-toggle="tab" data-bs-target="#applications" type="button" role="tab" aria-controls="applications" aria-selected="false">
-                Applications ({{ applications|length }})
-            </button>
-        </li>
-    </ul>
+    <div class="row  admin">
+        <div class="col">
+            <h1>Admin Dashboard</h1>
+        </div>
+        <div class="col text-end">
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
 
-    <!-- Tab Content -->
-    <div class="tab-content" id="dashboardTabContent">
-        
-        <!-- Students Tab -->
-        <div class="tab-pane fade show active" id="students" role="tabpanel" aria-labelledby="students-tab">
-            <h2 class="mb-3">Students Data</h2>
-            {% if students %}
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Status</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for student in students %}
-                        <tr>
-                            <td>{{ student.id }}</td>
-                            <td>{{ student.name }}</td>
-                            <td>{{ student.email }}</td>
-                            <td>
-                                <span class="badge {% if student.status == 'active' %}bg-success{% else %}bg-danger{% endif %}">
-                                    {{ student.status }}
-                                </span>
-                            </td>
-                            <td>{{ student.role }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
+    <!-- Search Bar -->
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Search Data</h5>
+            <form method="GET" action="{{ url_for('admin_dashboard') }}" class="d-flex gap-2">
+                <input type="text" name="search" class="form-control"
+                    placeholder="Search students, companies, or drives by name, email, or title..."
+                    value="{{ search_query or '' }}">
+                <button type="submit" class="btn btn-primary">Search</button>
+                {% if search_query %}
+                <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Clear</a>
+                {% endif %}
+            </form>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="row">
+            <div class="col-md-3">
+                <div class="card1">
+                    <p class="number">{{ total_students }}</p>
+                    <h5 class="label">Registered Students</h5>
+                </div>
             </div>
-            {% else %}
-            <div class="alert alert-info">No students registered yet.</div>
-            {% endif %}
+            <div class="col-md-3">
+                <div class="card1">
+                    <p class="number">{{ total_companies }}</p>
+                    <h5 class="label">Registered Companies</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card1">
+                    <p class="number">{{ total_drives }}</p>
+                    <h5 class="label"> Drives</h5>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card1">
+                    <p class="number">{{ pending_companies + pending_drives }}</p>
+                    <h5 class="label">Pending Approvals</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Management-->
+    <div class="manage">
+        <div class="row">
+            <!-- Company Approvals -->
+            <div class="col-md-3 mb-4">
+                <div class="card2">
+                    <div class="card2-header">
+                        <h5>Company Registrations</h5>
+                    </div>
+                    <div class="card2-body">
+                        <span class="badge bg-warning">{{ pending_companies }}</span>
+                        <p>Pending approvals: </p>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('approve_companies') }}" class="btn btn-warning">Manage Company
+                            Approvals</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Drive Approvals-->
+            <div class="col-md-3 mb-4">
+                <div class="card2">
+                    <div class="card-header">
+                        <h5>Placement Drive Approvals</h5>
+                    </div>
+                    <div class="card-body">
+                        <span class="badge bg-info">{{ pending_drives }}</span>
+                        <p>Pending approvals: </p>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('approve_drives') }}" class="btn btn-info">Approve Placement Drives</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Students -->
+            <div class="col-md-3 mb-4">
+                <div class="card2">
+                    <div class="card2-header">
+                        <h5>Student Management</h5>
+                    </div>
+                    <div class="card2-body">
+                        <span class="badge bg-primary">{{ total_students }}</span>
+                        <p>Total students: </p>
+                        <p>Search, edit, blacklist or delete students</p>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('manage_students') }}" class="btn btn-primary">Manage Students</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Manage Companies -->
+            <div class="col-md-3 mb-4">
+                <div class="card2">
+                    <div class="card2-header">
+                        <h5>Company Management</h5>
+                    </div>
+                    <div class="card2-body">
+                        <span class="badge bg-success">{{ total_companies }}</span>
+                        <p>Total companies: </p>
+                        <p>Search, edit, blacklist or delete companies</p>
+                    </div>
+                    <div>
+                        <a href="{{ url_for('manage_companies') }}" class="btn btn-success">Manage Companies</a>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <!-- Companies Tab -->
-        <div class="tab-pane fade" id="companies" role="tabpanel" aria-labelledby="companies-tab">
-            <h2 class="mb-3">Companies Data</h2>
-            {% if companies %}
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Name</th>
-                            <th>Email</th>
-                            <th>Website</th>
-                            <th>Status</th>
-                            <th>Role</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for company in companies %}
-                        <tr>
-                            <td>{{ company.id }}</td>
-                            <td>{{ company.name }}</td>
-                            <td>{{ company.email }}</td>
-                            <td><a href="{{ company.website }}" target="_blank">{{ company.website }}</a></td>
-                            <td>
-                                <span class="badge {% if company.status == 'active' %}bg-success{% else %}bg-danger{% endif %}">
-                                    {{ company.status }}
-                                </span>
-                            </td>
-                            <td>{{ company.role }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            {% else %}
-            <div class="alert alert-info">No companies registered yet.</div>
-            {% endif %}
-        </div>
+        <hr>
 
-        <!-- Placement Drives Tab -->
-        <div class="tab-pane fade" id="drives" role="tabpanel" aria-labelledby="drives-tab">
-            <h2 class="mb-3">Placement Drives Data</h2>
-            {% if placement_drives %}
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Job Title</th>
-                            <th>Description</th>
-                            <th>Eligibility</th>
-                            <th>Deadline</th>
-                            <th>Status</th>
-                            <th>Company ID</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for drive in placement_drives %}
-                        <tr>
-                            <td>{{ drive.id }}</td>
-                            <td>{{ drive.jobTitle }}</td>
-                            <td>{{ drive.description[:50] }}...</td>
-                            <td>{{ drive.eligibility[:50] }}...</td>
-                            <td>{{ drive.deadline }}</td>
-                            <td>
-                                <span class="badge {% if drive.status == 'approved' %}bg-success{% elif drive.status == 'pending' %}bg-warning{% else %}bg-danger{% endif %}">
-                                    {{ drive.status }}
-                                </span>
-                            </td>
-                            <td>{{ drive.compId }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            {% else %}
-            <div class="alert alert-info">No placement drives yet.</div>
-            {% endif %}
-        </div>
 
-        <!-- Applications Tab -->
-        <div class="tab-pane fade" id="applications" role="tabpanel" aria-labelledby="applications-tab">
-            <h2 class="mb-3">Applications Data</h2>
-            {% if applications %}
-            <div class="table-responsive">
-                <table class="table table-striped table-hover">
-                    <thead class="table-dark">
-                        <tr>
-                            <th>ID</th>
-                            <th>Date</th>
-                            <th>Status</th>
-                            <th>Student ID</th>
-                            <th>Company ID</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for application in applications %}
-                        <tr>
-                            <td>{{ application.id }}</td>
-                            <td>{{ application.date }}</td>
-                            <td>
-                                <span class="badge {% if application.status == 'applied' %}bg-info{% elif application.status == 'shortlisted' %}bg-success{% else %}bg-danger{% endif %}">
-                                    {{ application.status }}
-                                </span>
-                            </td>
-                            <td>{{ application.stdId }}</td>
-                            <td>{{ application.compId }}</td>
-                        </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            {% else %}
-            <div class="alert alert-info">No applications yet.</div>
-            {% endif %}
-        </div>
 
     </div>
+
+
+    
 
     <!-- Logout Button -->
     <div class="mt-4">
