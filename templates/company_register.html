@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Company Registration Page{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static',filename='css/company_registration.css')}}">
+{%endblock%}
+
+
+{% block content %}
+
+<div class="main-div">
+    <!-- Header-->
+    <div class="header">
+        <h1>🏢 Company Registration</h1>
+        <p>Register your company and start recruiting top talent</p>
+    </div>
+
+
+    <!-- Registration Form -->
+    <form action="/register/company" method="POST" class="register-form">
+
+        <!-- Basic Info -->
+        <div class="section-title">📝 Basic Information</div>
+        <hr>
+
+        <div class="form-group">
+            <label for="username" class="form-label">Company Name</label>
+            <input type="text" id="username" name="username" class="form-control" placeholder="Enter your company name"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="email" class="form-label">Company Email</label>
+            <input type="email" id="email" name="email" class="form-control" placeholder="Enter your company email"
+                required>
+        </div>
+
+        <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control"
+                placeholder="Create a strong password" required>
+        </div>
+        <br>
+        <!-- Company Info-->
+        <div class="section-title">🌐 Company Details</div>
+        <hr>
+        <div class="form-group">
+            <label for="website" class="form-label">Company Website (Include the protocol (https:// or
+                http://))</label>
+            <input type="url" id="website" name="website" class="form-control" placeholder="https://www.example.com"
+                required>
+        </div>
+
+        <!--  Button -->
+        <button type="submit" class="btn-register btn-primary">Create Company Account</button>
+    </form>
+
+    <!-- Links -->
+    <div class="links">
+        <p>Already have an account? <a href="{{ url_for('login') }}">Log in here</a></p>
+        <p>Want to register as a student? <a href="{{ url_for('student_register') }}">Register as Student</a></p>
+        <p><a href="{{ url_for('gateway') }}">← Back to Gateway</a></p>
+    </div>
+</div>
+
+{% endblock %}
