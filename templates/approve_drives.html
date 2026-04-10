@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <div class="d-flex mb-4">
+        <div class="col-md-6">
+            <h2>Manage Placement Drive Approvals</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-warning ">Back to Dashboard</a>
+        </div>
+    </div>
+    <hr>
+    <br>
+    
+    <!-- Pending Drives -->
+    <div class="card mb-4">
+        <div class="card-header bg-warning">
+            <h5>Pending Approvals ({{ pending|length }})</h5>
+        </div>
+        <div class="card-body mb-4">
+            {% if pending %}
+                <table class="table">
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Salary</th>
+                            <th>Location</th>
+                            <th>Deadline</th>
+                            <th>Action</th>
+                        </tr>
+                        {% for item in pending %}
+                        <tr>
+                            <td>{{ item.drive.jobTitle }}</td>
+                            <td>{{ item.company.name }}</td>
+                            <td>{{ item.drive.salary }}</td>
+                            <td>{{ item.drive.location }}</td>
+                            <td>{{ item.drive.deadline }}</td>
+                            <td>
+                                <button class="btn btn-sm btn-info" data-bs-toggle="modal" data-bs-target="#driveModal{{ item.drive.id }}">View</button>
+                                <form method="POST" action="{{ url_for('approve_drive', drive_id=item.drive.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('reject_drive', drive_id=item.drive.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                </table>
+            {% else %}
+                <p>No pending placement drives</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Approved Drives -->
+    <div class="card mb-4">
+        <div class="card-header bg-success">
+            <h5>Approved Drives ({{ approved|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if approved %}
+                <table class="table">
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Salary</th>
+                            <th>Location</th>
+                            <th>Deadline</th>
+                        </tr>
+                        {% for item in approved %}
+                        <tr>
+                            <td>{{ item.drive.jobTitle }}</td>
+                            <td>{{ item.company.name }}</td>
+                            <td>{{ item.drive.salary }}</td>
+                            <td>{{ item.drive.location }}</td>
+                            <td>{{ item.drive.deadline }}</td>
+                        </tr>
+                        {% endfor %}
+                </table>
+            {% else %}
+                <p>No approved drives</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Rejected Drives -->
+    <div class="card mb-4">
+        <div class="card-header bg-danger">
+            <h5>Rejected Drives ({{ rejected|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if rejected %}
+                <table class="table">
+                        <tr>
+                            <th>Job Title</th>
+                            <th>Company</th>
+                            <th>Salary</th>
+                            <th>Location</th>
+                            <th>Deadline</th>
+                        </tr>
+                        {% for item in rejected %}
+                        <tr>
+                            <td>{{ item.drive.jobTitle }}</td>
+                            <td>{{ item.company.name }}</td>
+                            <td>{{ item.drive.salary }}</td>
+                            <td>{{ item.drive.location }}</td>
+                            <td>{{ item.drive.deadline }}</td>
+                        </tr>
+                        {% endfor %}
+                </table>
+            {% else %}
+                <p>No rejected drives</p>
+            {% endif %}
+        </div>
+    </div>
+
+</div>
+{% endblock %}
