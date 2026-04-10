@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <div class="d-flex mb-4">
+        <div class="col-md-6">
+            <h2>Manage Companies Approvals</h2>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{{ url_for('admin_dashboard') }}" class="btn btn-warning ">Back to Dashboard</a>
+        </div>
+    </div>
+    <hr>
+    <br>
+    
+    <!--Companies to approve -->
+    <div class="card mt-4">
+        <div class="card-header bg-warning">
+            <h5>Pending Approvals ({{ pending|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if pending %}
+                <table class="table">
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Email</th>
+                            <th>Website</th>
+                            <th>Action</th>
+                        </tr>
+                        {% for company in pending %}
+                        <tr>
+                            <td>{{ company.name }}</td>
+                            <td>{{ company.email }}</td>
+                            <td><a href="{{ company.website }}" target="_blank">{{ company.website }}</a></td>
+                            <td>
+                                <form method="POST" action="{{ url_for('approve_company', company_id=company.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-success">Approve</button>
+                                </form>
+                                <form method="POST" action="{{ url_for('reject_company', company_id=company.id) }}" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                </table>
+            {% else %}
+                <p>No pending company registrations</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Approved Companies -->
+    <div class="card mt-4">
+        <div class="card-header bg-success">
+            <h5>Approved Companies ({{ approved|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if approved %}
+                <table class="table">
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Email</th>
+                            <th>Website</th>
+                        </tr>
+                        {% for company in approved %}
+                        <tr>
+                            <td>{{ company.name }}</td>
+                            <td>{{ company.email }}</td>
+                            <td><a href="{{ company.website }}" target="_blank">{{ company.website }}</a></td>
+                        </tr>
+                        {% endfor %}
+                </table>
+            {% else %}
+                <p class="">No approved companies</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Rejected Companies -->
+    <div class="card mt-4">
+        <div class="card-header bg-danger">
+            <h5>Rejected Companies ({{ rejected|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if rejected %}
+                <table class="table ">
+                        <tr>
+                            <th>Company Name</th>
+                            <th>Email</th>
+                            <th>Website</th>
+                        </tr>
+                        {% for company in rejected %}
+                        <tr>
+                            <td>{{ company.name }}</td>
+                            <td>{{ company.email }}</td>
+                            <td><a href="{{ company.website }}" target="_blank">{{ company.website }}</a></td>
+                        </tr>
+                        {% endfor %}
+                </table>
+            {% else %}
+                <p class="text-muted">No rejected companies</p>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
