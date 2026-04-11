@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Update Profile{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/update_profile.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row student-header mt-4">
+        <div class="col-md-6 text-start">
+            <h2>Update Your Profile</h2>
+        </div>
+        <div class="col-md-6 mt-4 text-end">
+            <a href="{{ url_for('student_profile') }}" class="btn btn-warning ">Back to Profile</a>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <form method="POST" class=" card update-form">
+            <div class="card-header">
+                <h3>Personal Information</h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label for="name">Full Name (Read-only):</label>
+                    <input type="text" id="name" value="{{ student.name }}" disabled class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="email">Email (Read-only):</label>
+                    <input type="email" id="email" value="{{ student.email }}" disabled class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label for="phone">Phone Number:</label>
+                    <input type="tel" id="phone" name="phone" value="{{ student.phone if student.phone else '' }}"
+                        class="form-control" placeholder="Enter your phone number">
+                </div>
+
+                <div class="mb-3">
+                    <label for="college">College/University:</label>
+                    <input type="text" id="college" name="college"
+                        value="{{ student.college if student.college else '' }}" class="form-control"
+                        placeholder="Enter your college name">
+                </div>
+
+                <div class="mb-3">
+                    <label for="cgpa">CGPA:</label>
+                    <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="10"
+                        value="{{ student.cgpa if student.cgpa else '' }}" class="form-control"
+                        placeholder="Enter your CGPA (0-10)">
+                </div>
+            </div>
+
+            <div class="card-header">
+                <h3>Professional Information</h3>
+            </div>
+            <div class="card-body">
+                <div class="mb-2">
+                    <label for="bio">Bio / About You:</label>
+                    <textarea id="bio" name="bio" rows="4" class="form-control"
+                        placeholder="Tell us about yourself, your skills, and interests...">{{ student.bio if student.bio else '' }}</textarea>
+                </div>
+
+            </div>
+
+            <div class="card-footer mb-3 p-3">
+                <button type="submit" class="btn btn-primary">
+                    💾 Save Changes
+                </button>
+                <a href="{{ url_for('student_profile') }}" class="btn btn-warning">
+                    ❌ Cancel
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
