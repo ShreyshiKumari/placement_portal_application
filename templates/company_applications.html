@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block title %}Company Applications{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col tet-start md-8">
+            <h2>Applications Management Page</h2>
+            <p>View and manage student applications</p>
+        </div>
+        <div class="col mt-4 text-end">
+            <a href="{{ url_for('company_drives') }}" class="btn btn-info">View All Drives</a>
+            &nbsp;
+            <a href="{{ url_for('company_dashboard') }}" class="btn btn-warning">Back to Dashboard</a>
+        </div>
+    </div>
+    <hr>
+    <!-- Stat -->
+    <div class="row my-5">
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="card-title">Total</h6>
+                    <p class="card-text fs-4 fw-bold">{{ total_applications }}</p>
+                    <a href="{{ url_for('company_applications', status='all') }}"
+                        class="btn btn-sm btn-outline-primary">View</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="card-title">Applied</h6>
+                    <p class="card-text fs-4 fw-bold text-secondary">{{ applied_count }}</p>
+                    <a href="{{ url_for('company_applications', status='applied') }}"
+                        class="btn btn-sm btn-outline-secondary">View</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="card-title">Shortlisted</h6>
+                    <p class="card-text fs-4 fw-bold text-info">{{ shortlisted_count }}</p>
+                    <a href="{{ url_for('company_applications', status='shortlisted') }}"
+                        class="btn btn-sm btn-outline-info">View</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="card-title">Rejected</h6>
+                    <p class="card-text fs-4 fw-bold text-danger">{{ rejected_count }}</p>
+                    <a href="{{ url_for('company_applications', status='rejected') }}"
+                        class="btn btn-sm btn-outline-danger">View</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h6 class="card-title">Placed</h6>
+                    <p class="card-text fs-4 fw-bold text-success">{{ placed_count }}</p>
+                    <a href="{{ url_for('company_applications', status='placed') }}"
+                        class="btn btn-sm btn-outline-success">View</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Table -->
+    {% if app_details %}
+    <div>
+        <table class="table ">
+            <tr class="table-dark">
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>CGPA</th>
+                <th>Drive Position</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+                <th>Actions</th>
+            </tr>
+            {% for item in app_details %}
+            <tr>
+                <td>
+                    <strong>{{ item.student.name }}</strong>
+                </td>
+                <td>{{ item.student.email }}</td>
+                <td>{{ item.student.phone or '-' }}</td>
+                <td>
+                    {{ item.student.cgpa or '-'}}
+                </td>
+
+                <td>{{ item.drive.jobTitle }}</td>
+                <td>
+                    {% if item.application.status == 'applied' %}
+                    <span class="badge bg-secondary">Applied</span>
+                    {% elif item.application.status == 'shortlisted' %}
+                    <span class="badge bg-info">Shortlisted</span>
+                    {% elif item.application.status == 'rejected' %}
+                    <span class="badge bg-danger">Rejected</span>
+                    {% elif item.application.status == 'placed' %}
+                    <span class="badge bg-success">Placed</span>
+                    {% endif %}
+                </td>
+                <td>{{ item.application.date }}</td>
+                <td>
+                    {% if item.application.status == 'applied' %}
+                    <div class="btn-group btn-group-sm" role="group">
+                        <form method="POST" action="{{ url_for('shortlist_application', app_id=item.application.id) }}"
+                            style="display:inline;">
+                            <button type="submit" class="btn btn-info">Shortlist</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('reject_application', app_id=item.application.id) }}"
+                            style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Reject</button>
+                        </form>
+                    </div>
+                    {% elif item.application.status == 'shortlisted' %}
+                    <div class="btn-group btn-group-sm" role="group">
+                        <form method="POST" action="{{ url_for('place_student', app_id=item.application.id) }}"
+                            style="display:inline;">
+                            <button type="submit" class="btn btn-success">Place</button>
+                        </form>
+                        <form method="POST" action="{{ url_for('reject_application', app_id=item.application.id) }}"
+                            style="display:inline;">
+                            <button type="submit" class="btn btn-danger">Reject</button>
+                        </form>
+                    </div>
+                    {% elif item.application.status == 'rejected' %}
+                    <span class="text-muted small">Rejected</span>
+                    {% elif item.application.status == 'placed' %}
+                    <span class="badge bg-success">✓ Placed</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    {% else %}
+    <div class="alert alert-info">
+        <h6 class="alert-heading">No Applications Found</h6>
+        <p>
+            {% if status_filter == 'all' %}
+            No applications.
+            {% else %}
+            No applications.
+            <a href="{{ url_for('company_applications', status='all') }}">View all applications</a>
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
+
+    <hr>
+
+</div>
+
+{% endblock %}
