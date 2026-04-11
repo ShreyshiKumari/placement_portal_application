@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col md-6 text-start">
+            <h2><strong> Applications for: {{ drive.jobTitle }}</strong></h2>
+            <p class="fs-4 text-muted">Salary: {{ drive.salary }} | Location: {{ drive.location }}</p>
+        </div>
+        <div class="col md-6 text-end">
+            <a href="{{ url_for('company_drives') }}" class="btn btn-warning mt-4">Back to Drives</a>
+        </div>
+    </div>
+
+    {% if app_details %}
+    <table class="table">
+        <tr class="table-dark">
+            <th>Student Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>CGPA</th>
+            <th>Status</th>
+            <th>Applied Date</th>
+            <th>Action</th>
+        </tr>
+        {% for item in app_details %}
+        <tr>
+            <td>{{ item.student.name }}</td>
+            <td>{{ item.student.email }}</td>
+            <td>{{ item.student.phone or '-' }}</td>
+            <td>{{ item.student.cgpa or '-' }}</td>
+            <td>
+                {% if item.application.status == 'applied' %}
+                <span class="badge bg-secondary">Applied</span>
+                {% elif item.application.status == 'shortlisted' %}
+                <span class="badge bg-info">Shortlisted</span>
+                {% elif item.application.status == 'rejected' %}
+                <span class="badge bg-danger">Rejected</span>
+                {% elif item.application.status == 'placed' %}
+                <span class="badge bg-success">Placed</span>
+                {% endif %}
+            </td>
+            <td>{{ item.application.date }}</td>
+            <td>
+                {% if item.application.status == 'applied' %}
+                <form method="POST" action="{{ url_for('shortlist_application', app_id=item.application.id) }}"
+                    style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-info">Shortlist</button>
+                </form>
+                <form method="POST" action="{{ url_for('reject_application', app_id=item.application.id) }}"
+                    style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                </form>
+                {% elif item.application.status == 'shortlisted' %}
+                <form method="POST" action="{{ url_for('place_student', app_id=item.application.id) }}"
+                    style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-success">Place</button>
+                </form>
+                <form method="POST" action="{{ url_for('reject_application', app_id=item.application.id) }}"
+                    style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">Reject</button>
+                </form>
+                {% elif item.application.status == 'rejected' %}
+                <span>-</span>
+                {% else %}
+                <span class="badge bg-success">Placed</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <div class="alert alert-info">
+        <p>No applications for this drive till now.</p>
+    </div>
+    {% endif %}
+
+    <hr>
+
+</div>
+{% endblock %}
