@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{%block title%}
+Company dashboard
+{%endblock %}
+{%block css%}
+<link rel="stylesheet" href="{{url_for('static',filename='css/company_dashboard.css')}}">
+{%endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <div class="row company">
+        <div class="col text-start">
+            <h2>Company Dashboard</h2>
+            <p>Welcome, <strong>{{ company.name }}</strong>!</p>
+        </div>
+        <div class="col text-end">
+            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+        </div>
+    </div>
+    <hr>
+
+    <!-- Stats -->
+    <div class="stats">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card1">
+                    <p class="number">{{ total_drives }}</p>
+                    <h5 class="label">Total Drives</h5>
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card1">
+                    <p class="number">{{ approved_drives }}</p>
+                    <h5 class="label">Approved Drives</h5>
+
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card1">
+                    <p class="number">{{ total_applications }}</p>
+                    <h5 class="label">Total Applications</h5>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+        <!-- Actions -->
+        <div>
+            <div class="row mt-5">
+                <div class="col">
+                    <h4>Quick Actions</h4>
+                </div>
+            </div>
+            <hr>
+            <div class="row mt-3">
+                <div class="col-md-3">
+                    <a href="{{ url_for('create_drive') }}" class="btn btn-primary btn-lg ">Create New Drive
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ url_for('company_drives') }}" class="btn btn-info btn-lg ">
+                        View All Drives
+                    </a>
+                </div>
+                <div class="col-md-3">
+                    <a href="{{ url_for('company_applications') }}" class="btn btn-warning btn-lg ">View Applications</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    {% endblock %}
