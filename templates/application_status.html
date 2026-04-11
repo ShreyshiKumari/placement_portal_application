@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block title %}Application Status{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/application_status.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="application-header row">
+        <div class="col-md-6">
+            <h1>Your Applications</h1>
+        </div>
+        <div class="col-md-6 text-end">
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-warning">Back to Dashboard</a>
+        </div>
+    </div>
+    {% if app_details %}
+    <div class="main-container mb-4">
+        <div class="row mb-4">
+
+            <div class="col-md-3 border  p-3">
+                <div class="row">
+                    <p class="col-md-3 fw-bold text-center">{{ app_details|length }}</p>
+                </div>
+                <div class="row">
+                    <p class="col-md-3  fs-4 text-center">Total Applications:</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 border p-3">
+                <div class="row">
+                    <p class="col-md-6 fw-bold">
+                        {{ app_details | selectattr('application.status', 'equalto', 'applied') | list | length }}
+                    </p>
+                </div>
+                <div>
+                    <p class="col-md-6 fs-4">Pending:</p>
+                </div>
+            </div>
+
+        </div>
+        {% for app_detail in app_details %}
+        <div class="card mb-4">
+            <div class="card-header row">
+                <div class="col-md-6">
+                    <h3>{{ app_detail.drive.jobTitle }}</h3>
+                    <p>{{ app_detail.company.name if app_detail.company else 'Company' }}</p>
+                </div>
+                <div class="col-md-6 mt-4">
+                    <span
+                        class="badge bg-{% if app_detail.application.status == 'placed' %}success{% elif app_detail.application.status == 'shortlisted' %}warning{% elif app_detail.application.status == 'rejected' %}danger{% elif app_detail.application.status == 'applied' %}info{% else %}secondary{% endif %}">
+                        {{ app_detail.application.status|title }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="card-body">
+
+                <div class="row mb-2">
+                    <p class="col-md-3 fw-bold fs-4">Job Title:</p>
+                    <p class="col-md-9">{{ app_detail.drive.jobTitle }}</p>
+                </div>
+
+                <div class="row mb-2">
+                    <p class="col-md-3 fw-bold fs-4">Company:</p>
+                    <p class="col-md-9">
+                        {{ app_detail.company.name if app_detail.company else 'N/A' }}
+                    </p>
+                </div>
+
+                <div class="row mb-2">
+                    <p class="col-md-3 fw-bold fs-4">Location:</p>
+                    <p class="col-md-9">
+                        {{ app_detail.drive.location if app_detail.drive.location else 'Not specified' }}
+                    </p>
+                </div>
+
+                <div class="row mb-2">
+                    <p class="col-md-3 fw-bold fs-4">Salary:</p>
+                    <p class="col-md-9">
+                        {{ app_detail.drive.salary if app_detail.drive.salary else 'Not specified' }}
+                    </p>
+                </div>
+
+                <div class="row mb-2">
+                    <p class="col-md-3 fw-bold fs-4">Applied On:</p>
+                    <p class="col-md-9">{{ app_detail.application.date }}</p>
+                </div>
+
+                <div class="row mb-2">
+                    <p class="col-md-3 fw-bold fs-4">Deadline:</p>
+                    <p class="col-md-9">{{ app_detail.drive.deadline }}</p>
+                </div>
+
+                <div class="row mb-3">
+                    <h5 class="col-md-3 fw-bold fs-4">Job Description:</h5>
+                    <p class="col-md-9">{{ app_detail.drive.description }}</p>
+                </div>
+
+            </div>
+
+            {% endfor %}
+        </div>
+        {% else %}
+        <div>
+            <h3>No applications yet</h3>
+            <p>Start applying</p>
+            <a href="{{ url_for('placement_drives') }}" class="btn btn-primary">
+                Browse Placement Drives
+            </a>
+        </div>
+        {% endif %}
+    </div>
+    {% endblock %}
