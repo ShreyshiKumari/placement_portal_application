@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+<hr>
+<div class="container mt-5" ">
+    <div class=" row company-drive ">
+        <div class=" col text-start">
+    <h2>My Placement Drives</h2>
+</div>
+<div class="col text-end">
+    <a href="{{ url_for('create_drive') }}" class="btn btn-primary">+ Create New Drive</a>
+    &nbsp;&nbsp;
+    <a href="{{ url_for('company_dashboard') }}" class="btn btn-warning">Back to Dashboard</a>
+</div>
+</div>
+<hr>
+{% if drives %}
+<div class="row">
+    {% for item in drives %}
+    <div class="col-md-6 mb-4">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="card-title">{{ item.drive.jobTitle }}</h5>
+                <p class="card-text">{{ item.drive.description[:100] }}...</p>
+            </div>
+
+            <div class="card-body">
+                <div class="my-4">
+                    <p class="mb-1"><strong>Salary:</strong> {{ item.drive.salary }}</p>
+                    <p class="mb-1"><strong>Location:</strong> {{ item.drive.location }}</p>
+                    <p class="mb-1"><strong>Applications:</strong> {{ item.application_count }}</p>
+                    <p class="mb-1"><strong>Deadline:</strong> {{ item.drive.deadline }}</p>
+                </div>
+
+                <div class="mb-3">
+                    {% if item.drive.status == 'pending' %}
+                    <span class="badge bg-warning">Pending Approval</span>
+                    {% elif item.drive.status == 'approved' %}
+                    <span class="badge bg-success">Approved</span>
+                    {% else %}
+                    <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer">
+                {% if item.application_count > 0 %}
+                <a href="{{ url_for('drive_applications', drive_id=item.drive.id) }}"
+                    class="btn btn-sm btn-primary">View Applications</a>
+                {% else %}
+                <button class="btn btn-sm btn-secondary" disabled>No Applications Yet</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">
+    <p>You haven't created any placement drives yet.</p>
+    <a href="{{ url_for('create_drive') }}" class="btn btn-primary">Start by creating  your First Drive</a>
+</div>
+{% endif %}
+
+<hr>
+
+{% endblock %}
