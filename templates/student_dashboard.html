@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/student_dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <!-- Header-->
+    <div class="row student">
+        <div class="col-md-6 text-start">
+            <h2>Welcome, {{ student.name }}! 🎓</h1>
+            <p>Your Placement Portal Dashboard</p>
+            
+        </div>
+        <div class="col-md-6 text-end mt-5">
+            <span><a href="{{ url_for('student_profile') }}" class="btn btn-primary btn-sm">View Profile</a><span>
+                &nbsp;&nbsp;
+            <span><a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">Logout</a></span>
+        </div>
+    </div>
+
+
+</div>
+{% endblock %}
