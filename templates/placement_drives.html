@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Placement Drives{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/placement_drives.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row student-header">
+        <div class="col-md-6 text-start">
+            <h2>Available Placement Drives</h2>
+        </div>
+        
+        <div class="col-md-6 text-end">
+        <a href="{{ url_for('student_dashboard') }}" class="btn btn-warning btn-sm">Back to Dashboard</a>
+            </div>
+    </div>
+
+
+    {% if drives %}
+    <div class="drives-container">
+        {% for drive in drives %}
+        <div class="card drive-card">
+            <div class="card-header">
+                <h2 class="job-title">{{ drive.jobTitle }}</h2>
+                <span class="company-name">{{ drive.created_by.name }}</span>
+            </div>
+            
+            <div class="card-body">
+                <div class="detail-item ">
+                    <span class="fs-5 mx-3">💼 Position:</span>
+                    <span >{{ drive.jobTitle }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="fs-5 mx-3">📍 Location:</span>
+                    <span >{{ drive.location if drive.location else 'Not specified' }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="fs-5 mx-3 ">💰 Salary:</span>
+                    <span>{{ drive.salary if drive.salary else 'Not specified' }}</span>
+                </div>
+                <div class="detail-item">
+                    <span class="fs-5 mx-3">📅 Deadline:</span>
+                    <span>{{ drive.deadline }}</span>
+                </div>
+            </div>
+            
+            <div class="mx-4">
+                <h4>Job Description:</h4>
+                <p>{{ drive.description }}</p>
+            </div>
+            
+            <div class="mx-4">
+                <h4>Eligibility:</h4>
+                <p>{{ drive.eligibility }}</p>
+            </div>
+            
+            <div class="card-footer">
+                {% if drive.id in applied_drive_ids %}
+                <button class="btn btn-secondary" disabled>
+                    <span>✓</span> Already Applied
+                </button>
+                {% else %}
+                <form method="POST" action="{{ url_for('apply_drive', drive_id=drive.id) }}" style="display: inline;">
+                    <button type="submit" class="btn btn-primary">
+                        <span>+</span> Apply Now
+                    </button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div>
+        <h3>No placement drives available</h3>
+        <p>Check back later for new opportunities!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
