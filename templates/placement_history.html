@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Placement History{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/placement_history.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="student-header row">
+        <div class="col-md-6">
+            <h1>Your Placement History</h1>
+        </div>
+        <div class="col-md-6 text-end ">
+            <a href="{{ url_for('student_dashboard') }}" class="btn btn-warning">Back to Dashboard</a>
+        </div>
+    </div>
+
+
+    {% if history %}
+    <div class="placement-container">
+        <div class="card text-center m-4 p-4">
+            <div class="card-title">
+                <h2 class="fs-2 fw-bold">🏆 Total Placements</h2>
+            </div>
+            <div>
+                <p class="fs-4 ">{{ history|length }}</p>
+            </div>
+        </div>
+
+        {% for placement in history %}
+        <div class="card mb-5">
+            <div class="card-header bg-success">
+                <p class="fs-1 m-0">{{ placement.drive.jobTitle }}</p>
+                <p class="fs-5 m-0">{{ placement.company.name if placement.company else 'Company' }}</p>
+            </div>
+
+            <div class="card-body">
+                <div class="row">
+                    <p class="col-md-3 fs-4 fw-bold">Company:</p>
+                    <p class="col-md-3 ">{{ placement.company.name if placement.company else 'N/A' }}</p>
+                </div>
+                <div class="row">
+                    <p class="col-md-3 fs-4 fw-bold">Website:</p>
+                    <p class="col-md-3">
+                        <a class=col-md-3 href="{{ placement.company.website }}" target="_blank" class="text-link">
+                            {{ placement.company.website if placement.company.website else 'N/A' }}
+                        </a>
+                    </p>
+                </div>
+
+                <div class="row">
+                    <p class="col-md-3 fs-5 fw-bold">Position:</p>
+                    <p class="col-md-3">{{ placement.drive.jobTitle }}</p>
+                </div>
+                <div class="row">
+                    <p class="col-md-3 fs-5 fw-bold">Location:</p>
+                    <p class="col-md-3">{{ placement.drive.location if placement.drive.location else 'Not specified' }}</p>
+                </div>
+                <div class="row">
+                    <p class="col-md-3 fs-5 fw-bold">Salary Package:</p>
+                    <p class="col-md-3">{{ placement.drive.salary if placement.drive.salary else 'N/A'}}</p>
+                </div>
+                <div class="row">
+                    <p class="col-md-3 fs-5 fw-bold">Placed On:</p>
+                    <p class="col-md-3">{{ placement.application.date }}</p>
+                </div>
+
+                <div class="row">
+                    <p class="col-md-3 fs-5 fw-bold">Job Description:</p>
+                    <p class="col-md-3">{{ placement.drive.description }}</p>
+                </div>
+            </div>
+
+            <div class="card-footer bg-success">
+                <p class="fs-4 fw-bold">✓ Placed</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+</div>
+</div>
+{% else %}
+<div class="card text-center">
+    <div class="card-body fs-1 text-center ">🎯</div>
+    <h3>No placements yet</h3>
+    <p>Your placement history will appear here once you get placed through our portal.</p>
+    <a href="{{ url_for('placement_drives') }}" class="btn btn-primary">
+        🔍 Start Applying to Drives
+    </a>
+</div>
+{% endif %}
+</div>
+{% endblock %}
