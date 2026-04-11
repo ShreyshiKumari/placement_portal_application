@@ -9,7 +9,7 @@
 {% block content %}
 <div class="container mt-3">
     <!-- Header-->
-    <div class="row student">
+    <div class="row student-header">
         <div class="col-md-6 text-start">
             <h2>Welcome, {{ student.name }}! 🎓</h1>
             <p>Your Placement Portal Dashboard</p>
@@ -22,6 +22,90 @@
         </div>
     </div>
 
+    <!-- Main Dashboard-->
+    <div class="main-dashboard">
+        <!-- Stats-->
+        <div class="mb-5">
+            <div class="card1 mb-2">
+                <div class="icon">📋</div>
+                <div class="info">
+                    <h3>{{ total_applications }}</h3>
+                    <p>Total Applications</p>
+                </div>
+            </div>
+            
+            <div class="card1 mb-2">
+                <div class="icon">🏢</div>
+                <div class="info">
+                    <h3>{{ approved_drives }}</h3>
+                    <p>Active Drives</p>
+                </div>
+            </div>
+            
+            <div class="card1 mb-2">
+                <div class="icon">👤</div>
+                <div class="info">
+                    <h3>{% if student.cgpa %}{{ student.cgpa }}{% else %}N/A{% endif %}</h3>
+                    <p>CGPA</p>
+                </div>
+            </div>
+        </div>
 
+        <!-- Actions buttons-->
+        <div class="quick-actions">
+            <h3>Quick Actions</h3>
+            <div class="actions-part">
+                <a href="{{ url_for('placement_drives') }}" class="btn btn-primary action-btn">
+                    <span class="icon">🔍</span>
+                    <span class="text">Browse Drives</span>
+                </a>
+                <a href="{{ url_for('application_status') }}" class="btn btn-info action-btn">
+                    <span class="icon">📊</span>
+                    <span class="text">Check Applications</span>
+                </a>
+                <a href="{{ url_for('placement_history') }}" class="btn btn-success action-btn">
+                    <span class="icon">🏆</span>
+                    <span class="text">View History</span>
+                </a>
+                <a href="{{ url_for('update_profile') }}" class="btn btn-warning action-btn">
+                    <span class="icon">✏️</span>
+                    <span class="text">Update Profile</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Profile data -->
+       <div class="profile-data">
+    <h3 class="mb-3">Profile Summary</h3>
+
+    <div class="card2">
+
+        <div class="data">
+            <p>Email:</p>
+            <p>{{ student.email }}</p>
+        </div>
+
+        <div class="data">
+            <p>Phone:</p>
+            <p>{{ student.phone if student.phone else 'Not provided' }}</p>
+        </div>
+
+        <div class="data">
+            <p>College:</p>
+            <p>{{ student.college if student.college else 'Not provided' }}</p>
+        </div>
+
+        <div class="data">
+            <p>Status:</p>
+            <p>
+                <span class="badge bg-{% if student.status == 'active' %}success{% else %}danger{% endif %}">
+                    {{ student.status|title }}
+                </span>
+            </p>
+        </div>
+
+    </div>
+</div>
+    </div>
 </div>
 {% endblock %}
