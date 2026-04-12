@@ -16,6 +16,7 @@ class Company(db.Model):
     email=db.Column(db.String(100),unique=True,nullable=False)
     website=db.Column(db.String(100),unique=True,nullable=False)
     status=db.Column(db.String(20),nullable=False,default="active")  #active,blacklist
+    approval_status=db.Column(db.String(20),nullable=False,default="pending")  #pending,approved,rejected
     role = db.Column(db.String(20), default="company", nullable=False)
     drives=db.relationship('PlacementDrive',backref='created_by')
 
@@ -39,7 +40,7 @@ class PlacementDrive(db.Model):
     description=db.Column(db.String(500),nullable=False)
     eligibility=db.Column(db.String(500),nullable=False)
     deadline=db.Column(db.String(50),nullable=False)
-    status=db.Column(db.String(20),nullable=False)  #approval by admin
+    status=db.Column(db.String(20),nullable=False,default="pending")  #pending,approved,rejected
     compId=db.Column(db.Integer,db.ForeignKey('company.id'))
     salary = db.Column(db.String(50), nullable=True)
     location = db.Column(db.String(100), nullable=True)
