@@ -12,6 +12,53 @@ app.config['SQLALCHEMY_DATABASE_URI']='sqlite:///placement.db'
 
 db.init_app(app)
 
+# Decorators
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'role' not in session or session.get('role') != 'admin':
+            flash("You must be logged in as an admin to access this page", "danger")
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def student_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'role' not in session or session.get('role') != 'student':
+            flash("You must be logged in as a student to access this page", "danger")
+            return redirect(url_for('login'))
+        # Check active/blacklist database status
+        student_id = session.get('user_id')
+        student = db.session.get(Student, student_id)
+        if not student or student.status == 'blacklist':
+            session.clear()
+            flash("Your account is blacklisted or no longer exists.", "danger")
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+def company_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'role' not in session or session.get('role') != 'company':
+            flash("You must be logged in as a company to access this page", "danger")
+            return redirect(url_for('login'))
+        # Check active/blacklist/approval status
+        company_id = session.get('user_id')
+        company = db.session.get(Company, company_id)
+        if not company or company.status == 'blacklist':
+            session.clear()
+            flash("Your account has been blacklisted.", "danger")
+            return redirect(url_for('login'))
+        if company.approval_status != 'approved':
+            session.clear()
+            flash("Your account is pending admin approval.", "danger")
+            return redirect(url_for('login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+
 #create predefined admin credentials
 def create_admin():
     with app.app_context():
@@ -153,6 +200,10 @@ def login():
                 if role == 'company' and user.approval_status != 'approved':
                     flash("Your account is pending admin approval", "danger")
                     return redirect(url_for('login'))
+
+                if role == 'student' and user.status == 'blacklist':
+                    flash("Your account has been blacklisted", "danger")
+                    return redirect(url_for('login'))
                
                 session['user_id']=user.id
                 session['role']=role
@@ -180,7 +231,7 @@ def login():
 
 # admin dashboard route
 @app.route('/admin_dashboard')
-# @admin_required
+@admin_required
 def admin_dashboard():
     search_query = request.args.get('search', '')
     
@@ -227,33 +278,7 @@ def admin_dashboard():
                          search_query=search_query)
 
 
-# Decoraters
-def admin_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'role' not in session or session.get('role') != 'admin':
-            flash("You must be logged in as an admin to access this page", "danger")
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
 
-def student_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'role' not in session or session.get('role') != 'student':
-            flash("You must be logged in as a student to access this page", "danger")
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
-
-def company_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'role' not in session or session.get('role') != 'company':
-            flash("You must be logged in as a company to access this page", "danger")
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
 
 
 # Student Dashboard Route
@@ -305,12 +330,22 @@ def student_profile():
 @student_required
 def update_profile():
     student_id = session.get('user_id')
-    student = Student.query.get(student_id)
+    student = db.session.get(Student, student_id)
     
     if request.method == 'POST':
         student.phone = request.form.get('phone', '')
         student.college = request.form.get('college', '')
-        student.cgpa = float(request.form.get('cgpa', 0)) if request.form.get('cgpa') else None
+        
+        cgpa_str = request.form.get('cgpa')
+        if cgpa_str:
+            try:
+                student.cgpa = float(cgpa_str)
+            except ValueError:
+                flash("Invalid CGPA format", "warning")
+                return redirect(url_for('update_profile'))
+        else:
+            student.cgpa = None
+            
         student.bio = request.form.get('bio', '')
         
         db.session.commit()
@@ -562,13 +597,14 @@ def unblacklist_student(student_id):
 @app.route('/admin/delete_student/<int:student_id>', methods=['POST'])
 @admin_required
 def delete_student(student_id):
-    student = Student.query.get(student_id)
+    student = db.session.get(Student, student_id)
     if student:
         # Delete student's applications first
         Application.query.filter_by(stdId=student_id).delete()
+        student_name = student.name
         db.session.delete(student)
         db.session.commit()
-        flash(f"Student {student.name} has been deleted", "success")
+        flash(f"Student {student_name} has been deleted", "success")
     else:
         flash("Student not found", "danger")
     
@@ -633,7 +669,7 @@ def unblacklist_company(company_id):
 @app.route('/admin/delete_company/<int:company_id>', methods=['POST'])
 @admin_required
 def delete_company(company_id):
-    company = Company.query.get(company_id)
+    company = db.session.get(Company, company_id)
     if company:
         # Delete company's drives and applications first
         drives = PlacementDrive.query.filter_by(compId=company_id).all()
@@ -641,9 +677,10 @@ def delete_company(company_id):
             Application.query.filter_by(driveId=drive.id).delete()
             db.session.delete(drive)
         
+        company_name = company.name
         db.session.delete(company)
         db.session.commit()
-        flash(f"Company {company.name} and its drives have been deleted", "success")
+        flash(f"Company {company_name} and its drives have been deleted", "success")
     else:
         flash("Company not found", "danger")
     
@@ -653,7 +690,7 @@ def delete_company(company_id):
 @app.route('/admin/edit_student/<int:student_id>', methods=['GET', 'POST'])
 @admin_required
 def edit_student(student_id):
-    student = Student.query.get(student_id)
+    student = db.session.get(Student, student_id)
     
     if not student:
         flash("Student not found", "danger")
@@ -663,7 +700,17 @@ def edit_student(student_id):
         student.email = request.form.get('email', student.email)
         student.phone = request.form.get('phone', student.phone)
         student.college = request.form.get('college', student.college)
-        student.cgpa = float(request.form.get('cgpa', student.cgpa)) if request.form.get('cgpa') else student.cgpa
+        
+        cgpa_str = request.form.get('cgpa')
+        if cgpa_str:
+            try:
+                student.cgpa = float(cgpa_str)
+            except ValueError:
+                flash("Invalid CGPA format", "warning")
+                return redirect(url_for('edit_student', student_id=student_id))
+        else:
+            student.cgpa = None
+            
         student.bio = request.form.get('bio', student.bio)
         
         db.session.commit()
