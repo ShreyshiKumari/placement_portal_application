@@ -1,3 +1,4 @@
+import os
 from flask import Flask,render_template,request,redirect,url_for,session,flash
 from models import db,Admin,Company,Student,PlacementDrive,Application
 from werkzeug.security import generate_password_hash,check_password_hash
@@ -6,9 +7,16 @@ from functools import wraps
 
 app=Flask(__name__)
 
-app.config['SECRET_KEY']='12346'
-app.config['SQLALCHEMY_DATABASE_URI']='sqlite:///placement.db'
+# Secret key configuration
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', '12346')
 
+# Database configuration (PostgreSQL for Vercel/production or fallback SQLite)
+database_url = os.environ.get('DATABASE_URL', 'sqlite:///placement.db')
+if database_url.startswith("postgres://"):
+    database_url = database_url.replace("postgres://", "postgresql://", 1)
+
+app.config['SQLALCHEMY_DATABASE_URI'] = database_url
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db.init_app(app)
 
@@ -59,16 +67,22 @@ def company_required(f):
     return decorated_function
 
 
-#create predefined admin credentials
-def create_admin():
-    with app.app_context():
-        db.create_all()
-        admin = Admin.query.filter_by(username='admin').first()
-        if not admin:
-            hashed_pwd=generate_password_hash('123456',method='pbkdf2:sha256')
-            admin = Admin(username='admin',password=hashed_pwd, email='shivam@gmail.com',role="admin") # type: ignore
-            db.session.add(admin)
-            db.session.commit()
+# Create tables and predefined admin credentials
+def init_db():
+    try:
+        with app.app_context():
+            db.create_all()
+            admin = Admin.query.filter_by(username='admin').first()
+            if not admin:
+                hashed_pwd=generate_password_hash('123456',method='pbkdf2:sha256')
+                admin = Admin(username='admin',password=hashed_pwd, email='shivam@gmail.com',role="admin") # type: ignore
+                db.session.add(admin)
+                db.session.commit()
+    except Exception as e:
+        print(f"Database initialization error: {e}")
+
+# Run database initialization on startup so it executes in serverless environments
+init_db()
 
 
 
@@ -921,5 +935,4 @@ def logout():
 
        
 if __name__=="__main__":
-    create_admin()
     app.run(debug=True)
