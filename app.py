@@ -5,7 +5,7 @@ from werkzeug.security import generate_password_hash,check_password_hash
 from datetime import datetime
 from functools import wraps
 
-app=Flask(__name__)
+app=Flask(__name__, static_folder='static', static_url_path='/static')
 
 # Secret key configuration
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', '12346')
@@ -935,4 +935,6 @@ def logout():
 
        
 if __name__=="__main__":
-    app.run(debug=True)
+    port = int(os.environ.get('PORT', 5001))
+    print(f"Starting local server at http://127.0.0.1:{port}")
+    app.run(debug=True, port=port)
